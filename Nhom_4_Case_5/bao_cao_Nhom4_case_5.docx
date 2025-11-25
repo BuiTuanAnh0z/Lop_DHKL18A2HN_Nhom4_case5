@@ -1,0 +1,113 @@
+                                                LẬP TRÌNH PYTHON NÂNG CAO 
+
+                                                                                Giảng viên: Cao Diệp Thắng 
+
+                                                        NHÓM 4 
+
+                                                    Lớp: DHKL18A2HN 
+
+                                                                                                Thành viên: Bùi Tuấn Anh (Trưởng nhóm) 
+
+                                                                                                             Nguyễn Viết Trung Hiếu 
+
+                                                                                                             Phạm Quốc Khánh 
+
+                                                                                                            Phạm Anh Tú 
+
+                                                                                                             Nguyễn Văn Phúc 
+
+                                            BÁO CÁO PHÂN TÍCH HIỆU NĂNG SERVER (CASE 5) 
+
+ 
+
+I. MỤC TIÊU CÔNG VIỆC 
+
+Nhiệm vụ chung(1-3): Đọc dữ liệu, tách cột, chuyển đổi kiểu (np.loadtxt, datetime64), đảm bảo dữ liệu đồng nhất. 
+
+Phân công nhiệm vụ cụ thể: 
+
+Nhiệm vụ 4, 5 – Trung Hiếu: Kiểm tra cấu trúc dữ liệu, slicing ba giai đoạn trong ngày. 
+
+Nhiệm vụ 6, 8 – Quốc Khánh: Phát hiện tải cao (CPU/RAM > 80%), trích xuất top 5 giờ bằng fancy indexing. 
+
+Nhiệm vụ 7, 9, 11 – Tuấn Anh: So sánh chênh lệch bằng broadcasting, thống kê tổng hợp. 
+
+Nhiệm vụ 10 – Anh Tú:  Phân tích biến động theo giờ bằng np.diff. 
+
+Nhiệm vụ 12 – Văn Phúc: Gán nhãn trạng thái hệ thống và lưu file CSV bằng np.savetxt. 
+
+ 
+
+II. KẾT QUẢ VÀ PHÂN TÍCH 
+
+1. Tiền xử lý dữ liệu(Nhiệm vụ chung toàn nhóm) 
+
+Dữ liệu từ hai server được đọc bằng NumPy, tách thành các mảng thời gian, CPU, RAM và ErrorCount. Thời gian được chuyển về định dạng `datetime64[m]`. CPU, RAM và ErrorCount thành `float64`, đảm bảo tính đồng nhất để thao tác. 
+
+ 
+2. Kiểm tra cấu trúc & phân tích cơ bản(Nhiệm vụ 4, 5 – Trung Hiếu) 
+
+ Kiểm tra kích thước mảng, kiểu dữ liệu, giá trị đầu và cuối nhằm phát hiện lỗi nhập liệu. 
+
+ Slicing dữ liệu theo 3 giai đoạn: 0–5h, 9–14h, 18–23h để quan sát tải theo từng thời điểm hoạt động. 
+
+
+3. Phát hiện tải cao & trích xuất dữ liệu quan trọng (Nhiệm vụ 6, 8 – Quốc Khánh) 
+
+ Dùng Boolean Mask để phát hiện tất cả thời điểm CPU hoặc RAM vượt 80%. 
+
+ Ghi nhận các thời điểm quá tải của từng server. 
+
+ Sau đó dùng `np.argsort` kết hợp fancy indexing để lấy **5 giờ có CPU cao nhất. 
+
+
+4. So sánh hiệu năng & phân tích biến động 
+4.1. So sánh hai server(Nhiệm vụ 7, 9, 11 – Tuấn Anh) 
+
+Broadcasting được dùng để tính chênh lệch CPU và RAM giữa hai server tại từng thời điểm.Tìm ra: 
+
+Thời điểm  S1 > S2 nhiều nhất 
+
+Thời điểm  S2 vượt S1 mạnh nhất về RAM. 
+
+Giúp đánh giá server nào chịu tải nặng hơn trong ngày. 
+
+4.2. Phân tích biến động theo giờNhiệm vụ 10 – Anh Tú) 
+
+ Áp dụng `np.diff` để đo biến động CPU, RAM và ErrorCount. 
+
+ Phát hiện các biến động mạnh: CPU tăng ≥ 15%, Error tăng đột ngột. 
+ 
+5. Thống kê tổng hợp & lưu kết quả 
+
+5.1. Thống kê tổng hợp (Nhiệm vụ 7, 9, 11 – Tuấn Anh) 
+
+Sử dụng NumPy để lấy: 
+
+Mean, Std, Min, Max cho CPU/RAM/Error. 
+
+ Argmin, Argmax để xác định thời điểm cực trị. 
+
+5.2. Gán nhãn & lưu file(Nhiệm vụ 12 – Văn Phúc) 
+
+Tạo bảng gồm: CPU S1/S2, RAM S1/S2, Error S1/S2, chênh lệch CPU/RAM, nhãn. 
+
+Quy tắc gán nhãn: 
+
+0 – Bình thường: tất cả dưới ngưỡng cảnh báo. 
+
+1 – Cảnh báo: CPU hoặc RAM > 80%. 
+
+2 – Nguy cơ cao: CPU/RAM > 90% hoặc Error tăng mạnh. 
+
+Lưu kết quả bằng `np.savetxt` vào ket_qua_case_5.csv 
+
+
+III. KẾT LUẬN 
+Báo cáo đã hoàn thành đầy đủ tất cả nhiệm vụ được phân công cho từng thành viên, từ tiền xử lý, kiểm tra dữ liệu, phát hiện tải cao, so sánh hiệu năng, phân tích biến động đến thống kê và gán nhãn cuối cùng.  
+
+Nhóm đã sử dụng hiệu quả các công cụ NumPy như slicing, boolean mask, fancy indexing, broadcasting và np.diff để xử lý dữ liệu một cách chính xác và nhanh chóng.  
+
+Kết quả phân tích giúp xác định các thời điểm tải cao, biến động đột ngột và các chỉ số tổng hợp quan trọng, đồng thời cung cấp bảng dữ liệu được phân loại theo trạng thái (bình thường, cảnh báo, nguy cơ cao), thuận tiện cho việc theo dõi, giám sát và lưu trữ lâu dài.  
+
+Báo cáo đảm bảo minh bạch, đầy đủ, và có thể áp dụng trực tiếp trong môi trường vận hành thực tế. 
